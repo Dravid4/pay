@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pay</title><style>body{font:16px sans-serif;text-align:center;padding:40px 16px;color:#1B1B1F}</style>
+<script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script></head><body><p id="m">Opening payment...</p>
+<script>
+var q=new URLSearchParams(location.search);
+var s=q.get('sessionId'), env=q.get('env')==='production'?'production':'sandbox';
+if(!s){document.getElementById('m').textContent='Payment session missing. Go back and try again.';}
+else{Cashfree({mode:env}).checkout({paymentSessionId:s,redirectTarget:'_self'});}
+</script></body></html>
